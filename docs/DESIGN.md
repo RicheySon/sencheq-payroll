@@ -1,6 +1,6 @@
 # sencheq design system
 
-> Editorial money. Warm paper canvas, near-black forest ink, hairline borders, one electric lime for actions, tight oversized headlines and a single hot-pink marker word. A streetwise friend who is good with money, not a bank.
+> Payday poster — bold, friendly, print-led enterprise finance. Forest ink and warm paper, one lime action color, condensed editorial headlines, original illustrated artwork, and calm readable financial workspaces.
 
 This is the system the web app is built with today. When you build or change a screen, match this file. When this file and the code disagree, fix whichever is wrong in the same change.
 
@@ -17,6 +17,16 @@ This is the system the web app is built with today. When you build or change a s
 | Brand art (illustrations, shapes, dividers, matte 3D renders) | `frontend/public/brand/` (landing renders in `brand/redesign/`) |
 
 The palette, shapes and illustrations come from our brand kit (Bold Green Fintech). The sencheq wordmark and mark are our own and are kept as they are.
+
+## Redesign direction (December 2026)
+
+- Kikin-led visual principles: oversized condensed poster typography, forest-to-paper section rhythm, original flat print-style imagery, restrained badge motif. Tomorro-led principles: contained pill navigation, calm product walkthrough and structured product UI. No reference-site code or artwork is reused.
+- Preserve Sencheq's existing forest #122315, cream #F3EDE4 and action lime #4ED44A, wordmark, cheque and all payment state colors. Sage #E2EBD4 is a soft structural surface. Pink remains a legacy token; new marker treatments use soft lime.
+- Use locally hosted Oswald Bold (SIL OFL, license in public/brand/fonts) for editorial headings and page titles; keep Public Sans for paragraphs, controls, dense tables and numbers. Avoid condensed typography for small money data.
+- Landing: forest hero, an original illustrated payroll landscape, three-step process, private/agent payment spread, treasury, interactive product walkthrough, controls, settlement routes, FAQ, final CTA. Testnet is explicitly labelled. No unverified customer logos or metrics.
+- Workspace and cheques: responsive finance frame, dark desktop navigation, three-column mobile links with active lime selection. Keep route/state/auth contracts unchanged. All other routes inherit shared display, fields, buttons and card styles; sensitive financial controls remain functional and calm.
+- Sign-in: original illustration and consistent condensed heading. Claim and operator surfaces share the typography, flat paper, semantic status, and focus treatments.
+- Motion: existing GSAP + ScrollTrigger for subtle opt-in marketing entrance and vertical-scroll driven panel movement; no swipe required, reduced motion bypass. No new runtime dependency.
 
 ## 1. Principles
 
@@ -63,14 +73,14 @@ Rules:
 
 | Role | Font | Notes |
 |---|---|---|
-| Display | **Public Sans** (variable, 100–900) | Headlines and big numbers at weight 600, tracking -.04em, line-height 1.02, sentence case. Use the `.display` class. |
+| Display | **Oswald Bold** | Editorial headlines and page titles. Public Sans remains for dense UI data. Use the `.display` class. |
 | Body and UI | **Public Sans** | 400 body, 500 secondary, 600 labels and buttons. Sentence case. |
 | Cheque numbers | system mono (`--font-mono`) | The cheque number, MICR line and addresses. |
 
-- One family for everything (like the reference site), so the page reads as one voice.
+- Two complementary families: Oswald for display, Public Sans for practical UI.
 - All numbers use tabular figures.
 - Headline scale: hero `clamp(46px, 8.8vw, 104px)`, section `clamp(32px, 4.6vw, 62px)`, card `24 to 34px`.
-- **The marker word:** wrap one word of a headline in `<Marker>`. It renders a pink block with ink text (`.hl`).
+- **The marker word:** wrap one word of a headline in `<Marker>`. It renders a soft lime block with ink text (`.hl`).
 - Uppercase is for eyebrows and small labels only. UI text is sentence case.
 
 ## 4. Layout and shape

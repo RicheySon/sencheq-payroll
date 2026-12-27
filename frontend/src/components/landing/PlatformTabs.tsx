@@ -91,7 +91,7 @@ export function PlatformTabs() {
 
   return (
     <div className="platform-tabs">
-      <div className="tab-list" role="tablist" aria-label="Platform overview" aria-orientation="vertical" ref={listRef} onKeyDown={onKeyDown}>
+      <div className="tab-list" role="tablist" aria-label="Platform overview" aria-orientation="horizontal" ref={listRef} onKeyDown={onKeyDown}>
         {TABS.map((t) => {
 
           const on = t.id === active;

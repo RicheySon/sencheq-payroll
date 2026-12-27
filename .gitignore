@@ -33,3 +33,9 @@ contract/cheque/test_snapshots/
 .freepi/
 /images/
 
+
+# Local design skill and agent resources
+.doitwell/
+.do-it-well/
+.codex/skills/doitwell/
+.agents/skills/doitwell/

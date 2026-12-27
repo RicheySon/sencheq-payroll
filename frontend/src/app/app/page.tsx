@@ -83,7 +83,7 @@ export default function SenderApp() {
   useEffect(() => {
     if (!signedIn) return;
     const next = new URLSearchParams(location.search).get('next');
-    if (next && ['payroll', 'treasury', 'agents'].includes(next)) location.replace('/app/' + next);
+    if (next && ['payroll', 'treasury', 'agents', 'batches', 'recipients', 'organization', 'employee', 'audit'].includes(next)) location.replace('/app/' + next);
   }, [signedIn]);
 
   if (!ready) return null;
@@ -152,18 +152,17 @@ function SignIn({ onDone }: { onDone: () => void }) {
     <main className="signin-shell grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* poster panel */}
       <aside className="on-dark relative hidden overflow-hidden bg-green-900 text-cream-100 lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <PaymentModel kind="cheque" className="pointer-events-none absolute -right-10 top-8 h-[42vh] w-[110%] max-w-none object-contain opacity-95" />
+        <img className="signin-poster" src="/brand/redesign/payday-poster.webp" alt="" />
         <Link href="/" className="relative justify-self-start" aria-label="sencheq home">
           <Logo tone="light" />
         </Link>
-        <div className="relative mt-[30vh] max-w-lg">
+        <div className="relative mt-[28vh] max-w-lg">
           <p className="eyebrow text-lime-300">Send to settled</p>
           <h2 className="display mt-4 text-[clamp(52px,5.6vw,88px)] !leading-[1.0]">
-            Your payroll workspace.
+            Good work. Good payday.
           </h2>
           <p className="mt-6 max-w-md text-[17px] leading-relaxed text-cream-100/80">
-            Write a cheque, send the link on any chat app. Your recipient needs no account and no app. They open it and
-            choose where the money goes.
+            Run payroll, approve payments and track each cheque from one workspace. Your recipients claim funds in their own wallet.
           </p>
           <ul className="mt-7 grid gap-2 text-[15px] text-cream-100/80">
             {['Fees shown before you confirm', 'Any Stellar, Base or Solana wallet', 'Cancel any time before it is claimed'].map((line) => (
@@ -293,7 +292,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
           <AccountMenu name={s?.name} email={s?.email} isAdmin={isAdmin} onSignOut={onSignOut} />
         </div>
       </header>
-      <WorkspaceNav active="cheques" />
+      <div className="finance-frame"><WorkspaceNav active="cheques" /><div className="finance-content">
 
       {config && (!config.chainEnabled || !config.corridors.length) && (
         <p className="mt-6 rounded-md bg-warning-100 px-4 py-3 text-sm text-[#5c4300]">
@@ -324,7 +323,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
 
       {view === 'list' && (
         <>
-          <div className="mt-8 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="cheques-heading flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow text-brand-700">Hi {(s?.name ?? 'there').split(' ')[0]}</p>
               <h1 className="display mt-1 text-[clamp(40px,6vw,60px)]">Your cheques</h1>
@@ -408,7 +407,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
           </div>
         </>
       )}
-    </main>
+    </div></div></main>
   );
 }
 

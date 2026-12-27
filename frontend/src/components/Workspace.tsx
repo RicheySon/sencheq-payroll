@@ -60,7 +60,7 @@ export function Workspace({ active }: { active: Exclude<Section, 'cheques'> }) {
         {config && <WalletButton />}
       </div>
     </header>
-    <WorkspaceNav active={active} preview={preview} />
+    <div className="finance-frame"><WorkspaceNav active={active} preview={preview} /><div className="finance-content">
     <div className="workspace-title">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{sections[active]}</h1>
       <span className="text-sm font-medium text-ink-mute">{config?.network}</span>
@@ -83,7 +83,7 @@ export function Workspace({ active }: { active: Exclude<Section, 'cheques'> }) {
       active === 'treasury' ? <Treasury config={config} /> :
       <Payroll config={config} preview={preview} agent={active === 'agents'} /> :
       !error && <p>Loading workspace…</p>}
-  </main>;
+  </div></div></main>;
 }
 
 function Treasury({ config }: { config: AppConfig }) {

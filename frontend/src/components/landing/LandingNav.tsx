@@ -57,7 +57,7 @@ export function LandingNav() {
       {!dismissed && (
         <div className="announce" role="region" aria-label="Announcement">
           <div className="announce-inner">
-            <span className="announce-tag">New</span>
+
             <p className="announce-text">
               The payroll workspace is open on testnet.
               <a href="/app/payroll" className="announce-link">
@@ -74,7 +74,7 @@ export function LandingNav() {
       <div className={`nav-rail ${stuck ? 'is-stuck' : ''}`}>
         <nav className="nav-pill" aria-label="Main">
           <Link href="/" aria-label="sencheq home" className="nav-logo">
-            <Logo />
+            <Logo tone="light" />
           </Link>
 
           <div className="nav-links">

@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, FileCheck2, Fingerprint, KeyRound, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileCheck2, Fingerprint, KeyRound, ShieldCheck, Users, ClipboardCheck, ReceiptText } from 'lucide-react';
 import { Logo } from '@/components/ui';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { PlatformTabs } from '@/components/landing/PlatformTabs';
 import { SettlementMap } from '@/components/landing/SettlementMap';
+import { PaydayMotion } from '@/components/landing/PaydayMotion';
 import './landing.css';
 import './business.css';
 
@@ -15,26 +16,30 @@ const answers = [
 ];
 
 export default function Home() {
-  return <div className="landing-root business-site">
+  return <PaydayMotion>
     <LandingNav />
     <main>
       <section className="business-hero">
-        <div className="business-shell business-split">
-          <div><p className="section-label">Cross-border payroll</p>
-            <h1>Pay your team<br />across borders.</h1>
-            <p className="business-lead">Run payroll for employees and contractors in different countries from one wallet. Review the cost in your currency. Each person claims USDC in their own wallet.</p>
+        <div className="business-shell hero-editorial">
+          <p className="section-label">Cross-border business payments · Testnet</p>
+          <h1>Good work.<br/><em>Good payday.</em></h1>
+          <div className="hero-detail">
+            <p className="business-lead">Pay employees and contractors across borders from one workspace. Review, approve and fund your run; each person claims USDC in their own wallet.</p>
             <div className="business-actions"><Link className="btn-primary" href="/app/payroll">Try testnet payroll <ArrowRight size={17} /></Link><a href="#platform">Explore the workspace ↓</a></div>
           </div>
-          <figure className="settlement-figure"><figcaption><span>Settlement routes</span><span>USDC</span></figcaption><SettlementMap /><p>One funding wallet · Three supported networks</p></figure>
+          <div className="hero-poster">
+            <img src="/brand/redesign/payday-poster.webp" alt="Illustrated network of businesses connected by a winding river and a digital cheque" />
+            <div className="poster-stamp"><ShieldCheck size={28}/><span>PAY WITH<br/>CONTROL</span></div>
+          </div>
         </div>
       </section>
 
       <section id="how-it-works" className="business-shell business-section">
         <div className="business-heading"><p className="section-label">The pay run</p><h2>Review the whole run.<br />Approve each payment.</h2></div>
         <div className="pay-stages">
-          <article><h3>Build your roster</h3><p>Import a CSV or enter recipients by hand. Save a recurring payroll template in this browser with a supported passkey.</p></article>
-          <article><h3>Check the numbers</h3><p>Choose GHS, NGN or USD. See the conversion, fees and funding total before signing with your wallet.</p></article>
-          <article><h3>Close the books</h3><p>Track issued, claimed and refunded payments. Export an encrypted report for the people who reconcile payroll.</p></article>
+          <article><Users className="stage-icon" aria-hidden/><h3>Build your roster</h3><p>Import a CSV or enter recipients by hand. Save a recurring payroll template in this browser with a supported passkey.</p></article>
+          <article><ClipboardCheck className="stage-icon" aria-hidden/><h3>Check the numbers</h3><p>Choose GHS, NGN or USD. See the conversion, fees and funding total before signing with your wallet.</p></article>
+          <article><ReceiptText className="stage-icon" aria-hidden/><h3>Close the books</h3><p>Track issued, claimed and refunded payments. Export an encrypted report for the people who reconcile payroll.</p></article>
         </div>
       </section>
 
@@ -55,7 +60,7 @@ export default function Home() {
 
       <section className="treasury-band"><div className="business-shell business-split"><div><p className="section-label">Treasury</p><h2>Know what’s available before payday.</h2></div><div><p>Check your funding balance and exchange rates in one place. Model what your reserve could earn before the next run. With a configured Blend pool, you can supply or withdraw test USDC.</p><Link href="/app/treasury">Open treasury <ArrowUpRight size={16} /></Link></div></div></section>
 
-      <section id="platform" className="business-shell business-section"><div className="business-heading"><p className="section-label">Product walkthrough</p><h2>Explore the finance workspace.</h2></div><PlatformTabs /></section>
+      <section id="platform" className="platform-band"><div className="business-shell business-section"><div className="business-heading"><p className="section-label">Product walkthrough · Illustrative data</p><h2>One workspace.<br/>Every payday.</h2></div><PlatformTabs /></div></section>
 
       <section className="control-section"><div className="business-shell business-split"><div><p className="section-label">Payment controls</p><h2>Keep approval with the people who own the funds.</h2></div><div className="control-list">
         <article><Fingerprint /><div><h3>Wallet approval</h3><p>Sign from your funding wallet or use a compatible testnet passkey wallet.</p></div></article>
@@ -63,15 +68,15 @@ export default function Home() {
         <article><KeyRound /><div><h3>Controlled audit access</h3><p>Share the encrypted report and viewing key with your reviewer. The report opens on their device.</p></div></article>
       </div></div></section>
 
-      <section id="corridors" className="business-shell business-section"><div className="business-heading"><p className="section-label">Payout destinations</p><h2>Quote locally. Settle in USDC.</h2></div><div className="pay-stages">
+      <section id="corridors" className="business-shell business-section"><div className="business-split corridor-intro"><div className="business-heading"><p className="section-label">Payout destinations</p><h2>Quote locally.<br/>Settle globally.</h2></div><figure className="settlement-figure"><figcaption><span>Settlement routes</span><span>USDC</span></figcaption><SettlementMap /><p>One funding wallet · Three supported networks</p></figure></div><div className="pay-stages">
         <article><h3>Set the amount</h3><p>Price a run in Ghanaian cedis, Nigerian naira or US dollars. Your team can review the USDC equivalent before funding.</p></article>
         <article><h3>Choose a wallet</h3><p>Recipients open their link, enter a wallet address and review the available route to Stellar, Base or Solana.</p></article>
         <article><h3>Get the receipt</h3><p>Each recipient can return to their link for payment status and a receipt. Finance can follow the same payout from the dashboard.</p></article>
       </div></section>
 
       <section id="questions" className="business-shell business-section faq-grid"><div><p className="section-label">Questions</p><h2>Before your first run</h2></div><div className="faq-list">{answers.map(([q,a]) => <details key={q}><summary>{q}<span className="faq-plus" aria-hidden /></summary><p>{a}</p></details>)}</div></section>
-      <section className="business-end"><div className="business-shell"><h2>Take a pay run from roster to receipt.</h2><Link href="/app/payroll" className="btn-primary">Start a testnet pay run <ArrowRight size={17} /></Link></div></section>
+      <section className="business-end"><div className="business-shell"><h2>Make payday a good day.</h2><Link href="/app/payroll" className="btn-primary">Start a testnet pay run <ArrowRight size={17} /></Link></div></section>
     </main>
     <footer className="business-shell business-footer"><Logo /><span>Business payroll · Testnet</span><Link href="/app/payroll">Payroll</Link><Link href="/app">One-off payments</Link><Link href="/app/agents">Agents</Link><Link href="/app/treasury">Treasury</Link><Link href="/app/audit">Audit</Link></footer>
-  </div>;
+  </PaydayMotion>;
 }

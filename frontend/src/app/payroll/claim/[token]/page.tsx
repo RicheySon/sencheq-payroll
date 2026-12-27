@@ -120,7 +120,7 @@ export default function PayrollClaimPage() {
   }
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-8 sm:py-12">
+    <main className="payroll-claim-shell mx-auto max-w-xl px-4 py-8 sm:py-12">
       <header className="mb-6 flex items-center justify-between gap-3">
         <Logo />
         <div className="flex items-center gap-2">
@@ -142,10 +142,10 @@ export default function PayrollClaimPage() {
         </section>
       ) : claim ? (
         <section className="card space-y-5 p-6">
-          <div>
-            <p className="eyebrow text-ink-mute">Payroll claim</p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight">{claim.amountUsdc} USDC</h1>
-            <p className="mt-1 text-sm text-ink-mute">
+          <div className="payroll-claim-amount">
+            <p className="eyebrow">Payroll claim</p>
+            <h1 className="mt-2 text-4xl font-bold tracking-tight">{claim.amountUsdc} USDC</h1>
+            <p className="mt-2 text-sm text-cream-100/80">
               {claim.organizationName ?? 'Employer'} · {claim.batchLabel}
             </p>
           </div>

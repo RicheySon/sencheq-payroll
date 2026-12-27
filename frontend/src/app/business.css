@@ -50,3 +50,79 @@
   .settlement-figure { max-width: 560px; width: 100%; }
   .business-footer { gap: 16px; }
 }
+
+/* Payday poster — a distinct Sencheq interpretation of print-led editorial finance. */
+.business-site { background: var(--canvas); }
+.business-site .nav-wrap { background: var(--ink); position: sticky; top: 0; }
+.business-site .nav-rail { position: relative; top: auto; padding: 10px 20px; }
+.business-site .nav-pill, .business-site .nav-rail.is-stuck .nav-pill { background: #1f3a24; color: var(--canvas); border: 1px solid #49624a; border-radius: 30px; }
+.business-site .nav-link, .business-site .nav-signin, .business-site .nav-burger { color: var(--canvas); }
+.business-site .nav-link:hover, .business-site .nav-signin:hover, .business-site .nav-burger:hover { background: #304f34; }
+.business-site .announce { background: #e3f7d3; }
+.business-site .nav-cta { border-radius: 24px !important; }
+.business-site h1, .business-site h2 { font-family: var(--font-poster), var(--font-body), sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .98; }
+.business-site h1 { font-size: clamp(72px, 13vw, 184px); line-height: .91; }
+.business-site h2 { font-size: clamp(42px, 6vw, 88px); }
+.business-hero { padding: clamp(48px, 5vw, 84px) 0 0; background: var(--ink); color: var(--canvas); border: 0; overflow: hidden; }
+.hero-editorial { text-align: center; }
+.business-site .business-hero .section-label { color: #b7c8b1; margin-bottom: 26px; text-transform: uppercase; letter-spacing: .13em; font-size: 12px; }
+.hero-editorial h1 em { color: var(--lime); font-style: normal; }
+.hero-detail { max-width: 730px; margin: 26px auto 28px; }
+.hero-detail .business-lead { max-width: 56ch; margin: 0 auto 24px; color: #e3e8d9; }
+.hero-detail .business-actions { justify-content: center; }
+.business-actions a:last-child { font-size: 14px; text-decoration: none; border-bottom: 1px solid #91a38d; padding-bottom: 4px; }
+.hero-poster { position: relative; margin-top: 36px; }
+.hero-poster img { width: 100%; height: clamp(180px, 34vw, 420px); object-fit: cover; object-position: center; display: block; border-radius: 24px 24px 0 0; }
+.poster-stamp { position: absolute; right: 3%; top: -30px; width: 110px; aspect-ratio: 1; display: grid; place-content: center; justify-items: center; gap: 6px; background: var(--canvas); color: var(--ink); border: 2px solid var(--ink); outline: 2px solid var(--canvas); border-radius: 50%; transform: rotate(9deg); font-family: var(--font-poster); line-height: 1; font-size: 18px; }
+.business-site .section-label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+.business-heading { margin-bottom: clamp(28px, 4vw, 52px); }
+.business-section { padding-block: clamp(70px, 9vw, 130px); }
+.pay-stages { gap: 20px; }
+.pay-stages article { border: 1px solid #b9c0ac; border-radius: 18px; padding: clamp(20px, 3vw, 36px); background: #faf7f2; }
+.stage-icon { width: 54px; height: 54px; padding: 12px; border-radius: 50%; background: #e3f7d3; color: var(--ink); margin-bottom: 36px; }
+.feature-spread { grid-template-columns: 1.08fr .92fr; gap: 20px; }
+.feature-panel { border-radius: 20px; min-width: 0; }
+.feature-panel h2 { font-size: clamp(36px, 4.2vw, 62px); }
+.private-panel { background: #dcebcf; }
+.agent-panel { background: #e9e1d3; }
+.record-art { border-radius: 16px; background: #faf7f2; }
+.treasury-band { background: var(--ink); color: var(--canvas); }
+.platform-band { background: #e9e1d3; }
+.business-site .platform-tabs { grid-template-columns: minmax(0,1fr); gap: 18px; }
+.business-site .tab-list { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; overflow: visible; }
+.business-site .tab-btn { flex: 1; width: auto; justify-content: center; min-width: 100px; border-color: #c7c7b5; color: var(--ink); }
+.business-site .tab-btn[aria-selected=true] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.business-site .tab-panel { background: var(--ink); color: var(--canvas); min-height: 360px; padding: clamp(22px, 5vw, 70px); }
+.business-site .tab-panel-copy p { color: #d9e2d2; }
+.business-site .tab-panel-link { color: var(--lime); }
+.business-site .tab-mock { color: var(--ink); filter: drop-shadow(0 16px 18px rgba(0,0,0,.22)); }
+.business-site .mock-card { background: #faf7f2; padding: clamp(12px, 2.5vw, 30px); }
+.control-section { background: #dcebcf; }
+.corridor-intro { margin-bottom: 40px; }
+.business-end { background: var(--ink); color: var(--canvas); }
+.business-end h2 { max-width: 13ch; }
+.business-footer { color: var(--ink); }
+.business-footer a:hover { text-decoration: underline; }
+@media(max-width: 800px) {
+ .business-site .nav-rail { padding: 8px 12px; }
+ .hero-editorial h1 { font-size: clamp(60px, 13.5vw, 104px); }
+ .hero-detail { margin-top: 22px; }
+ .hero-poster { margin-top: 44px; }
+ .poster-stamp { width: 80px; font-size: 13px; top: -22px; }
+ .poster-stamp svg { width: 20px; height: 20px; }
+ .feature-spread { grid-template-columns: 1fr; }
+ .pay-stages { gap: 12px; }
+ .stage-icon { margin-bottom: 20px; }
+ .business-site .tab-btn { flex: 1 1 28%; min-width: 0; font-size: 13px; padding: 10px 6px; gap: 5px; }
+ .business-site .tab-panel { min-height: auto; }
+ .business-site .tab-mock { filter: none; }
+ .business-site .nav-cta { padding-inline: 12px !important; }
+}
+@media(max-width: 420px) {
+ .business-site .nav-pill { padding-left: 12px; gap: 8px; }
+ .business-site .nav-logo img { height: 24px; }
+ .business-site .nav-actions { gap: 4px; }
+ .business-site .announce-text { font-size: 12px; padding-right: 18px; }
+ .business-site .announce-close { right: 4px; }
+ .business-site h2 { font-size: 40px; }
+}

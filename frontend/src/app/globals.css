@@ -574,3 +574,63 @@ progress { border-radius: 12px; overflow: hidden; height: 8px; }
 }
 
 .model-fallback { display:grid; width:100%; height:100%; place-items:center; font-size:clamp(48px,8vw,96px); color:#54864b; }
+
+/* Sencheq — Payday poster design foundation. Licensed Oswald display, existing Public Sans UI. */
+@font-face { font-family: Oswald; src: url('/brand/fonts/oswald-bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+:root { --font-poster: Oswald; --hairline: rgba(18,35,21,.14); --hairline-strong: rgba(18,35,21,.24); }
+.display { font-family: var(--font-poster), var(--font-body), sans-serif; font-weight: 700; letter-spacing: -.025em; }
+.hl { background: #9fe870; border-radius: 4px; }
+.btn-primary, .btn-dark, .btn-ghost, .btn-ghost-light, .btn-danger { border-radius: 10px; }
+.card, .card-linen { border-radius: 20px; }
+.field { border-radius: 10px; }
+.app-bar { min-height: 58px; align-items: center; padding-bottom: 14px; }
+.workspace, .cheques-shell { max-width: 1440px; }
+.finance-frame { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 32px; align-items: start; padding-top: 24px; }
+.finance-content { min-width: 0; }
+.finance-frame .workspace-nav { width: 100%; max-width: 100%; margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 18px; border: 1px solid #314936; overflow: visible; border-radius: 20px; background: #122315; }
+.finance-frame .workspace-link { width: 100%; justify-content: flex-start; color: #d6e0d2; padding: 13px 12px; font-size: 14px; border-radius: 9px; }
+.finance-frame .workspace-link[aria-current] { background: #4ed44a; color: #122315; }
+.finance-frame .workspace-link:hover:not([aria-current]) { background: #28452d; color: #f3ede4; }
+.finance-frame .workspace-link:focus-visible { box-shadow: 0 0 0 2px #122315, 0 0 0 4px #9fe870; }
+.workspace-title { padding: 22px 26px; background: #e2ebd4; border: 1px solid var(--hairline); border-radius: 20px; align-items: center; }
+.workspace-title h1, .console-heading h1 { font-family: var(--font-poster), var(--font-body), sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+.workspace-title > span:empty { display: none; }
+.workspace-title > span { background: #f3ede4; }
+.workspace section, .workspace details { border-radius: 20px; }
+.signin-shell > aside { background: #122315; }
+.signin-shell > aside .display { font-size: clamp(54px, 7vw, 100px); line-height: .95 !important; }
+.signin-shell > div { background: #f3ede4; }
+.signin-shell .pill-tag { border-radius: 8px; background: #e3f7d3; }
+.recipient-shell { background: #f3ede4; }
+.claim-top { background: #faf7f2; }
+@media (max-width: 1000px) {
+ .finance-frame { grid-template-columns: 170px minmax(0, 1fr); gap: 20px; }
+ .finance-frame .workspace-link { padding: 10px 8px; font-size: 13px; }
+ .run-layout { display: flex; flex-direction: column; }
+ .run-layout > div { width: 100%; order: -1; }
+ .run-sidebar { width: 100%; }
+}
+@media (max-width: 760px) {
+ .finance-frame { grid-template-columns: minmax(0,1fr); padding-top: 14px; gap: 18px; }
+ .finance-frame .workspace-nav { position: static; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 8px; gap: 4px; }
+ .finance-frame .workspace-link { min-width: 0; flex-direction: row; justify-content: center; gap: 5px; padding: 10px 3px; font-size: 12px; white-space: normal; }
+ .finance-frame .workspace-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+ .workspace-title { padding: 18px; }
+}
+.signin-poster { position: absolute; inset: 70px 0 auto; width: 100%; height: 28vh; min-height: 180px; object-fit: cover; object-position: center; }
+.signin-shell > aside > div { padding-top: 24px; }
+.operator-entry { background: #122315; }
+.operator-entry > div > div:last-child { border: 1px solid #4c684e; background: #1f3a24; }
+.finance-frame .workspace-link[aria-current] .mark-action { stroke: #122315; }
+.business-site .tab-btn[aria-selected=true] .mark-action { stroke: #9fe870; }
+.cheques-heading { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--hairline); background: #e2ebd4; border-radius: 20px; }
+.cheques-heading .eyebrow { color: #38543c; }
+.payroll-claim-amount { background: #122315; color: #f3ede4; border-radius: 16px; padding: 24px; }
+.payroll-claim-amount .eyebrow { color: #9fe870; }
+.payroll-claim-shell .card { padding: clamp(16px, 4vw, 24px); }
+.operator-shell .console-heading { padding: 20px 24px; background: #e2ebd4; border: 1px solid var(--hairline); border-radius: 20px; }
+.operator-shell .admin-table { background: #faf7f2; }
+@media (max-width: 480px) {
+ .payroll-claim-shell header { flex-wrap: wrap; }
+ .payroll-claim-amount { padding: 18px; }
+}
