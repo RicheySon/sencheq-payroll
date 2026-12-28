@@ -2,13 +2,8 @@
 
 import { FlowMark } from '@/components/art/FlowMark';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Check, FileLock2, Landmark, Banknote, Ticket, Workflow } from 'lucide-react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(useGSAP);
-
 const TABS = [
   {
     id: 'payroll',
@@ -55,77 +50,70 @@ const TABS = [
 type TabId = (typeof TABS)[number]['id'];
 
 export function PlatformTabs() {
-  const [active, setActive] = useState<TabId>('payroll');
-  const listRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const tab = TABS.find((t) => t.id === active)!;
+  const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      if (!panelRef.current) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const q = gsap.utils.selector(panelRef);
-      gsap.fromTo(
-        q('.tab-panel-copy > *'),
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: 'power2.out', overwrite: true }
-      );
-      gsap.fromTo(q('.tab-mock'), { y: 18, opacity: 0, scale: 0.98 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out', overwrite: true });
-    },
-    { dependencies: [active], revertOnUpdate: true }
-  );
-
-  function onKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
-    const i = TABS.findIndex((t) => t.id === active);
-    let next = -1;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % TABS.length;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + TABS.length) % TABS.length;
-    if (e.key === 'Home') next = 0;
-    if (e.key === 'End') next = TABS.length - 1;
-    if (next < 0) return;
-    e.preventDefault();
-    const id = TABS[next].id;
-    setActive(id);
-    listRef.current?.querySelector<HTMLButtonElement>(`#tab-${id}`)?.focus();
-  }
+  useEffect(() => {
+    const host = root.current!;
+    const nav = host.querySelector<HTMLElement>('.tab-list')!;
+    const header = document.querySelector<HTMLElement>('.business-site .nav-wrap');
+    const cards = Array.from(host.querySelectorAll<HTMLElement>('.tab-panel'));
+    const links = nav.querySelectorAll('a');
+    let current = -1;
+    function update() {
+      // Read the untransformed layout so entry animations cannot shift the trigger.
+      const top = (header?.offsetHeight ?? 0) + nav.offsetHeight;
+      const line = top + Math.min(180, Math.max(0, innerHeight - top) * .38) - host.getBoundingClientRect().top;
+      let selected = 0;
+      cards.forEach((card, i) => {
+        if (card.offsetTop <= line) selected = i;
+      });
+      if (selected !== current) {
+        // Only the navigation changes. Keep the five previews out of the scroll render loop.
+        links[current]?.removeAttribute('aria-current');
+        links[selected].setAttribute('aria-current', 'location');
+        current = selected;
+      }
+    }
+    const resize = new ResizeObserver(() => {
+      host.style.setProperty('--header-height', (header?.offsetHeight ?? 0) + 'px');
+      host.style.setProperty('--tabs-height', nav.offsetHeight + 'px');
+      update();
+    });
+    if (header) resize.observe(header);
+    resize.observe(nav);
+    resize.observe(host);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   return (
-    <div className="platform-tabs">
-      <div className="tab-list" role="tablist" aria-label="Platform overview" aria-orientation="horizontal" ref={listRef} onKeyDown={onKeyDown}>
-        {TABS.map((t) => {
-
-          const on = t.id === active;
-          return (
-            <button
-              key={t.id}
-              id={`tab-${t.id}`}
-              role="tab"
-              type="button"
-              aria-selected={on}
-              aria-controls={`panel-${t.id}`}
-              tabIndex={on ? 0 : -1}
-              className="tab-btn"
-              onClick={() => setActive(t.id)}
-            >
-              <FlowMark name={t.id} />
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="tab-panel" id={`panel-${active}`} role="tabpanel" aria-labelledby={`tab-${active}`} ref={panelRef}>
-        <div className="tab-panel-copy">
-          <h3>{tab.title}</h3>
-          <p>{tab.body}</p>
-          <Link href={tab.href} className="link-quiet tab-panel-link">
-            Open {tab.label.toLowerCase()} <ArrowUpRight size={16} aria-hidden />
-          </Link>
-        </div>
-        <div className="tab-mock" aria-hidden>
-          <Mock id={active} />
-        </div>
-      </div>
+    <div className="platform-tabs walkthrough" ref={root}>
+      <nav className="tab-list" aria-label="Business features">
+        {TABS.map(t => (
+          <a key={t.id} className="tab-btn" href={'#panel-' + t.id}
+            aria-current={t.id === 'payroll' ? 'location' : undefined}>
+            <FlowMark name={t.id} />{t.label}
+          </a>
+        ))}
+      </nav>
+      {TABS.map(tab => (
+        <article key={tab.id} className="tab-panel" id={'panel-' + tab.id}
+          aria-labelledby={'title-' + tab.id} tabIndex={-1}>
+          <div className="tab-panel-copy">
+            <h3 id={'title-' + tab.id}>{tab.title}</h3>
+            <p>{tab.body}</p>
+            <Link href={tab.href} className="link-quiet tab-panel-link">
+              Open {tab.label.toLowerCase()} <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="tab-mock" aria-hidden><Mock id={tab.id} /></div>
+        </article>
+      ))}
     </div>
   );
 }
