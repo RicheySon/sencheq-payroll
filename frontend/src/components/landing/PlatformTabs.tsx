@@ -57,63 +57,107 @@ export function PlatformTabs() {
     const nav = host.querySelector<HTMLElement>('.tab-list')!;
     const header = document.querySelector<HTMLElement>('.business-site .nav-wrap');
     const cards = Array.from(host.querySelectorAll<HTMLElement>('.tab-panel'));
-    const links = nav.querySelectorAll('a');
-    let current = -1;
-    function update() {
-      // Read the untransformed layout so entry animations cannot shift the trigger.
-      const top = (header?.offsetHeight ?? 0) + nav.offsetHeight;
-      const line = top + Math.min(180, Math.max(0, innerHeight - top) * .38) - host.getBoundingClientRect().top;
-      let selected = 0;
+    const links = Array.from(nav.querySelectorAll('a'));
+    let current = -1, step = 400, top = 0, pinned = false, frame = 0;
+
+    function select(index: number) {
+      if (current === index) return;
+      host.dataset.direction = index < current ? 'backward' : 'forward';
+      current = index;
       cards.forEach((card, i) => {
-        if (card.offsetTop <= line) selected = i;
+        const active = i === index;
+        card.dataset.active = String(active);
+        card.toggleAttribute('inert', pinned && !active);
+        if (pinned && !active) card.setAttribute('aria-hidden', 'true');
+        else card.removeAttribute('aria-hidden');
+        if (active) links[i].setAttribute('aria-current', 'location');
+        else links[i].removeAttribute('aria-current');
       });
-      if (selected !== current) {
-        // Only the navigation changes. Keep the five previews out of the scroll render loop.
-        links[current]?.removeAttribute('aria-current');
-        links[selected].setAttribute('aria-current', 'location');
-        current = selected;
+    }
+
+    function update() {
+      frame = 0;
+      const progress = top - host.getBoundingClientRect().top;
+      if (pinned) select(Math.max(0, Math.min(cards.length - 1, Math.floor((progress + step * .25) / step))));
+      else {
+        let index = 0;
+        cards.forEach((card, i) => { if (card.getBoundingClientRect().top <= top + 160) index = i; });
+        select(index);
       }
     }
-    const resize = new ResizeObserver(() => {
-      host.style.setProperty('--header-height', (header?.offsetHeight ?? 0) + 'px');
-      host.style.setProperty('--tabs-height', nav.offsetHeight + 'px');
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function measure() {
+      top = (header?.offsetHeight ?? 0) + 8;
+      step = Math.max(220, Math.min(500, innerHeight * .57));
+      host.style.setProperty('--walkthrough-top', top + 'px');
+      host.style.setProperty('--walkthrough-travel', (step * (cards.length - .45)) + 'px');
+      // Measure the natural height of the tallest panel, even when not pinned.
+      const required = nav.offsetHeight + Math.max(...cards.map(card => card.offsetHeight)) + 14;
+      const next = required <= innerHeight - top - 12;
+      if (pinned !== next || !host.hasAttribute('data-pinned')) {
+        pinned = next;
+        host.dataset.pinned = String(pinned);
+        current = -1;
+      }
       update();
-    });
+    }
+
+    function onLink(event: MouseEvent) {
+      const index = links.indexOf(event.currentTarget as HTMLAnchorElement);
+      if (!pinned || index < 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const target = scrollY + host.getBoundingClientRect().top - top + index * step;
+      scrollTo({ top: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+    links.forEach(link => link.addEventListener('click', onLink));
+    const resize = new ResizeObserver(measure);
     if (header) resize.observe(header);
     resize.observe(nav);
-    resize.observe(host);
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    cards.forEach(card => resize.observe(card));
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', measure);
     return () => {
       resize.disconnect();
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      cancelAnimationFrame(frame);
+      links.forEach(link => link.removeEventListener('click', onLink));
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', measure);
     };
   }, []);
 
   return (
     <div className="platform-tabs walkthrough" ref={root}>
-      <nav className="tab-list" aria-label="Business features">
-        {TABS.map(t => (
-          <a key={t.id} className="tab-btn" href={'#panel-' + t.id}
-            aria-current={t.id === 'payroll' ? 'location' : undefined}>
-            <FlowMark name={t.id} />{t.label}
-          </a>
-        ))}
-      </nav>
-      {TABS.map(tab => (
-        <article key={tab.id} className="tab-panel" id={'panel-' + tab.id}
-          aria-labelledby={'title-' + tab.id} tabIndex={-1}>
-          <div className="tab-panel-copy">
-            <h3 id={'title-' + tab.id}>{tab.title}</h3>
-            <p>{tab.body}</p>
-            <Link href={tab.href} className="link-quiet tab-panel-link">
-              Open {tab.label.toLowerCase()} <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          </div>
-          <div className="tab-mock" aria-hidden><Mock id={tab.id} /></div>
-        </article>
-      ))}
+      <div className="walkthrough-stage">
+        <nav className="tab-list" aria-label="Business features">
+          {TABS.map(t => (
+            <a key={t.id} className="tab-btn" href={'#panel-' + t.id}
+              aria-current={t.id === 'payroll' ? 'location' : undefined}>
+              <FlowMark name={t.id} />{t.label}
+            </a>
+          ))}
+        </nav>
+        <div className="walkthrough-panels">
+          {TABS.map(tab => (
+            <article key={tab.id} className="tab-panel" id={'panel-' + tab.id}
+              aria-labelledby={'title-' + tab.id} data-active={tab.id === 'payroll'}>
+              <div className="tab-panel-copy">
+                <h3 id={'title-' + tab.id}>{tab.title}</h3>
+                <p>{tab.body}</p>
+                <Link href={tab.href} className="link-quiet tab-panel-link">
+                  Open {tab.label.toLowerCase()} <ArrowUpRight size={16} aria-hidden />
+                </Link>
+              </div>
+              <div className="tab-mock" aria-hidden><Mock id={tab.id} /></div>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="walkthrough-travel" aria-hidden="true" />
     </div>
   );
 }

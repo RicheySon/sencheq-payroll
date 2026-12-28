@@ -128,38 +128,64 @@
 /* Keep the more descriptive, two-line headline intact on narrow screens. */
 .business-site .hero-editorial h1 { font-size: clamp(37px, 11.8vw, 160px); }
 
+/* A native-scroll, pinned product story. The five previews share the same frame. */
+.business-site .walkthrough { display: block; position: relative; }
+.walkthrough-stage { display: grid; gap: 14px; }
 .business-site .walkthrough .tab-list {
-  position: sticky;
-  top: var(--header-height, 120px);
-  z-index: 3;
   background: #e9e1d3;
-  padding-block: 10px;
+  padding-block: 4px;
 }
 .business-site .walkthrough [aria-current] {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--canvas);
 }
-.walkthrough .tab-panel {
-  scroll-margin-top: calc(var(--header-height, 120px) + var(--tabs-height, 110px) + 14px);
-}
+.walkthrough-panels { display: grid; gap: 16px; min-width: 0; }
+.walkthrough .tab-panel { scroll-margin-top: calc(var(--walkthrough-top, 120px) + 8px); min-width: 0; }
 .walkthrough .tab-btn:focus-visible { outline: 3px solid #34763f; outline-offset: 2px; }
-@keyframes feature-enter {
-  from { opacity: .35; transform: translateY(32px) scale(.96); }
-  to { opacity: 1; transform: none; }
+.walkthrough[data-pinned="true"] .walkthrough-stage { position: sticky; top: var(--walkthrough-top); }
+.walkthrough[data-pinned="true"] .walkthrough-panels { grid-template-columns: minmax(0,1fr); background: var(--ink); border-radius: 24px; overflow: clip; }
+.walkthrough[data-pinned="true"] .tab-panel {
+  grid-area: 1 / 1; align-self: stretch; visibility: hidden; opacity: 0;
+  pointer-events: none; transition: opacity .24s ease, visibility 0s linear .24s;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .walkthrough .tab-panel {
-      animation: feature-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
+.walkthrough[data-pinned="true"] .tab-panel[data-active="true"] {
+  z-index: 1; visibility: visible; opacity: 1; pointer-events: auto;
+  transition: opacity .3s ease, visibility 0s;
 }
-@media (max-height: 500px) {
-  .business-site .walkthrough .tab-list { position: static; }
-  .walkthrough .tab-panel { scroll-margin-top: calc(var(--header-height, 120px) + 8px); }
+.walkthrough[data-pinned="true"] .walkthrough-travel { height: var(--walkthrough-travel); }
+@keyframes walkthrough-in { from { transform: translateY(var(--walkthrough-enter, 24px)); opacity: 0; } to { transform: none; opacity: 1; } }
+.walkthrough[data-direction="backward"] { --walkthrough-enter: -24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough[data-pinned="true"] .tab-panel[data-active="true"] > * { animation: walkthrough-in .4s cubic-bezier(.2,.7,.2,1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walkthrough[data-pinned="true"] .tab-panel { transition: none !important; }
+}
+@media (max-width: 720px) {
+  .business-site .walkthrough .tab-panel { padding: 18px; gap: 14px; align-content: center; }
+  .business-site .walkthrough .tab-panel-copy h3 { font-size: 23px; }
+  .walkthrough .tab-panel-copy p { font-size: 14px; line-height: 1.45; margin-top: 8px; }
+  .walkthrough .tab-panel-link { margin-top: 10px; font-size: 14px; }
+  .business-site .walkthrough .mock-card { padding: 10px; gap: 8px; }
+  .walkthrough .mock-row { padding: 7px 8px; gap: 6px; font-size: 12px; }
+  .walkthrough .mock-who span, .walkthrough .mock-total { font-size: 11px; }
+  .walkthrough .mock-avatar { width: 23px; height: 23px; }
+}
+/* Keep the sticky story usable in mobile browsers with shorter visible windows. */
+@media (max-width: 720px) and (max-height: 780px) {
+  .business-site .walkthrough .tab-list { flex-wrap: nowrap; gap: 4px; }
+  .business-site .walkthrough .tab-btn { flex: 1 1 0; font-size: 11px; padding: 9px 3px; }
+  .walkthrough .tab-btn .flow-mark { display: none; }
+  .business-site .walkthrough .tab-panel { padding: 14px; gap: 10px; }
+  .business-site .walkthrough .tab-panel-copy h3 { font-size: 21px; }
+  .walkthrough .tab-panel-copy p { font-size: 13px; line-height: 1.4; }
+  .walkthrough .mock-balance { padding: 8px 10px; }
+  .walkthrough .mock-big { font-size: 20px; }
+  .walkthrough .mock-row { padding: 5px 7px; }
+  .walkthrough .mock-row:nth-child(n+3) { display: none; }
+  .walkthrough .mock-cheque { padding: 9px 12px; }
+  .walkthrough .mock-cheque-top { margin-bottom: 4px; }
 }
 .business-site .settlement-figure { width: 100%; max-width: 620px; justify-self: center; }
 .globe-stage { position: relative; margin: 12px -10px; }

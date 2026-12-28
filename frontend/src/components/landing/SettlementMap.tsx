@@ -4,7 +4,78 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { land } from './land';
 
-const labels = ['Ghana · GHS', 'Stellar', 'Nigeria · NGN', 'Base', 'USA · USD', 'Solana'];
+const labels = [
+  { code: 'GHS', name: 'Ghana', mark: 'ghana' },
+  { code: 'Stellar', mark: 'stellar' },
+  { code: 'NGN', name: 'Nigeria', mark: 'nigeria' },
+  { code: 'Base', mark: 'base' },
+  { code: 'USD', name: 'USA', mark: 'usa' },
+  { code: 'Solana', mark: 'solana' },
+] as const;
+
+function star(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5 - Math.PI / 2;
+    const r = i % 2 ? radius * .382 : radius;
+    ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+// Vector marks rendered directly on the canvas, independent of emoji font support.
+function drawMark(ctx: CanvasRenderingContext2D, mark: string, x: number, y: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (mark === 'ghana' || mark === 'nigeria' || mark === 'usa') {
+    ctx.beginPath();
+    ctx.roundRect(-16, -11, 32, 22, 3);
+    ctx.clip();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(-16, -11, 32, 22);
+    if (mark === 'ghana') {
+      ctx.fillStyle = '#ce1126'; ctx.fillRect(-16, -11, 32, 22 / 3);
+      ctx.fillStyle = '#fcd116'; ctx.fillRect(-16, -11 + 22 / 3, 32, 22 / 3);
+      ctx.fillStyle = '#006b3f'; ctx.fillRect(-16, 11 - 22 / 3, 32, 22 / 3);
+      ctx.fillStyle = '#111'; star(ctx, 0, 0, 4.4);
+    } else if (mark === 'nigeria') {
+      ctx.fillStyle = '#008753';
+      ctx.fillRect(-16, -11, 32 / 3, 22);
+      ctx.fillRect(16 - 32 / 3, -11, 32 / 3, 22);
+    } else {
+      ctx.fillStyle = '#b31942';
+      for (let i = 0; i < 13; i += 2) ctx.fillRect(-16, -11 + i * 22 / 13, 32, 22 / 13);
+      ctx.fillStyle = '#0a3161'; ctx.fillRect(-16, -11, 14, 22 * 7 / 13);
+      ctx.fillStyle = '#fff';
+      for (let row = 0; row < 9; row++) {
+        for (let col = 0; col < (row % 2 ? 5 : 6); col++) {
+          star(ctx, -14.9 + col * 2.3 + (row % 2 ? 1.15 : 0), -10.2 + row * 1.26, .48);
+        }
+      }
+    }
+  } else if (mark === 'base') {
+    ctx.fillStyle = '#0000ff';
+    ctx.beginPath(); ctx.roundRect(-13, -13, 26, 26, 4); ctx.fill();
+  } else if (mark === 'solana') {
+    ctx.fillStyle = '#141414'; ctx.beginPath(); ctx.roundRect(-15, -15, 30, 30, 7); ctx.fill();
+    const colors = ['#21f3ae', '#5b9df5', '#9945ff'];
+    for (let i = 0; i < 3; i++) {
+      const yy = -10 + i * 8;
+      ctx.fillStyle = colors[i]; ctx.beginPath();
+      const slant = i === 1 ? -4 : 4;
+      ctx.moveTo(-9 + slant, yy); ctx.lineTo(9 + slant, yy);
+      ctx.lineTo(9, yy + 5); ctx.lineTo(-9, yy + 5); ctx.closePath(); ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 15, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = '#141414'; ctx.lineWidth = 1.9;
+    ctx.beginPath(); ctx.arc(0, 0, 9.3, -.3, 2.70); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 9.3, 2.97, 5.85); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-12, -1); ctx.lineTo(12, -12); ctx.moveTo(-12, 10); ctx.lineTo(12, -1); ctx.stroke();
+  }
+  ctx.restore();
+}
 const rad = Math.PI / 180;
 
 // Precompute coordinates on a unit sphere. Thin the samples near the poles.
@@ -69,19 +140,27 @@ function draw(ctx: CanvasRenderingContext2D, time: number) {
   ctx.beginPath();
   ctx.ellipse(0,0,214,208,0,0,Math.PI*2);
   ctx.stroke();
-  ctx.font = '600 20px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
   labels.forEach((label, i) => {
     const phase = time * .000115 + i * Math.PI / 3 - .45;
     const x = 214 * Math.cos(phase), y = 208 * Math.sin(phase);
-    const w = ctx.measureText(label).width + 32;
-    ctx.fillStyle = i % 2 ? '#b8f398' : '#f3ede4';
+    const country = 'name' in label;
+    ctx.font = '700 22px Arial, sans-serif';
+    const w = Math.max(country ? 114 : 126, ctx.measureText(label.code).width + 61);
+    ctx.fillStyle = country ? '#f3ede4' : '#d4f6c3';
     ctx.beginPath();
-    ctx.roundRect(x-w/2,y-21,w,42,21);
+    ctx.roundRect(x-w/2,y-26,w,52,26);
     ctx.fill();
+    drawMark(ctx,label.mark,x-w/2+24,y);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = '#122315';
-    ctx.fillText(label,x,y+1);
+    const tx = x-w/2+47;
+    ctx.fillText(label.code,tx,y+(country ? -7 : 1));
+    if (country) {
+      ctx.font = '500 14px Arial, sans-serif';
+      ctx.fillStyle = '#48634c';
+      ctx.fillText(label.name,tx,y+13);
+    }
   });
   ctx.restore();
 }
@@ -124,7 +203,7 @@ export function SettlementMap() {
   }, [paused]);
   return <div className="globe-stage">
     <canvas ref={canvas} width={1200} height={980} role="img"
-      aria-label="Rotating Earth with Ghanaian cedis, Nigerian naira and US dollars, and the Stellar, Base and Solana networks." />
+      aria-label="Rotating Earth with flags of Ghana, Nigeria and the United States, currency codes GHS, NGN and USD, and Stellar, Base and Solana network marks." />
     <button type="button" aria-label={paused ? 'Play globe rotation' : 'Pause globe rotation'}
       onClick={() => setPaused(value => !value)}>
       {paused ? <Play size={17}/> : <Pause size={17}/>}
