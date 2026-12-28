@@ -15,40 +15,40 @@ const TABS = [
     label: 'Payroll',
     icon: Banknote,
     href: '/app/payroll',
-    title: 'A whole pay run, reviewed before you fund it.',
-    body: 'Import a CSV or add each person by hand. Review every recipient, the fee and the total, then fund the run from your wallet. Each payment becomes its own cheque with its own link.',
+    title: 'Run payroll for your entire team.',
+    body: 'Import your team, review payment amounts and fees, then fund the run from your wallet. Each person receives their own claim link. For multi-person approvals and recurring payroll drafts, use company payroll batches.',
   },
   {
     id: 'cheques',
     label: 'Cheques',
     icon: Ticket,
     href: '/app',
-    title: 'A private link for every payment.',
-    body: 'Issue a one-off payment to an employee or contractor. Share the private claim link directly with the recipient and track whether the payment has been claimed.',
+    title: 'Pay a contractor or supplier directly.',
+    body: 'Create an individual digital cheque with an amount, memo and expiry. Share the claim link directly with the recipient and track when they claim the payment.',
   },
   {
     id: 'treasury',
     label: 'Treasury',
     icon: Landmark,
     href: '/app/treasury',
-    title: 'Check your balance before payday.',
-    body: 'See the funding wallet, plan a reserve and read the exchange rate for every corridor in one place. Actual returns vary, and the rate is always shown before you confirm.',
+    title: 'Know how much you need to fund.',
+    body: 'Check your USDC funding wallet, compare exchange rates and plan cash reserves ahead of payroll. Model potential reserve earnings without treating them as guaranteed.',
   },
   {
     id: 'agents',
     label: 'Agents',
     icon: Workflow,
     href: '/app/agents',
-    title: 'Approve an invoice and queue the payment.',
-    body: 'Pre-authorise one capped payment. A one-use credential lets the agent trigger it with the matching invoice. You can veto during the release window.',
+    title: 'Delegate an invoice payment with limits.',
+    body: 'Approve a recipient, invoice and spending cap. An authorised agent can trigger only the matching invoice payment, with a 15-minute window for your team to stop it.',
   },
   {
     id: 'audit',
     label: 'Audit',
     icon: FileLock2,
     href: '/app/audit',
-    title: 'An encrypted record you can reopen.',
-    body: 'Export a report of every cheque you have written. Open it later with your viewing key — the file is unlocked on your device, never on ours.',
+    title: 'Reconcile payments with your finance team.',
+    body: 'Export encrypted payment reports and open them locally with a viewing key. Review company payroll records in the audit workspace and export a CSV for your accountant.',
   },
 ] as const;
 
@@ -119,7 +119,7 @@ export function PlatformTabs() {
           <h3>{tab.title}</h3>
           <p>{tab.body}</p>
           <Link href={tab.href} className="link-quiet tab-panel-link">
-            Find out more <ArrowUpRight size={16} aria-hidden />
+            Open {tab.label.toLowerCase()} <ArrowUpRight size={16} aria-hidden />
           </Link>
         </div>
         <div className="tab-mock" aria-hidden>
@@ -134,8 +134,8 @@ export function PlatformTabs() {
 function Mock({ id }: { id: TabId }) {
   if (id === 'payroll') {
     const people = [
-      ['Ama Owusu', 'Ghana', '₵', '15,128.00'],
-      ['Tunde Adeyemi', 'Nigeria', '₦', '1,452,500.00'],
+      ['Ama Owusu', 'Ghana', '$', '1,240.00'],
+      ['Tunde Adeyemi', 'Nigeria', '$', '980.00'],
       ['Maya Santos', 'Philippines', '$', '1,150.00'],
       ['Nia Kamau', 'Kenya', '$', '820.00'],
     ];

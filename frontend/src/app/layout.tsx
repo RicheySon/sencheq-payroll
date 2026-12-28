@@ -17,21 +17,21 @@ function siteUrl(): string {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: 'Sencheq — Cross-border payroll for businesses',
+  title: 'Sencheq — Payroll and cross-border business payments',
   description:
-    'Pay a cross-border team in USDC. Explore private payroll, capped agent payments, treasury and encrypted audit reports on testnet.',
+    'Run payroll, pay contractors and suppliers, manage approvals and track cross-border USDC payments in one testnet workspace.',
   openGraph: {
-    title: 'Sencheq — Cross-border payroll for businesses',
-    description: 'Explore private team payouts, agent-triggered invoice payments and treasury in one testnet workspace.',
-    images: [{ url: '/brand/og.jpg', width: 1200, height: 630, alt: 'Sencheq — Cross-border payroll for businesses' }],
+    title: 'Sencheq — Payroll and cross-border business payments',
+    description: 'Run payroll, pay contractors and suppliers, manage approvals and track cross-border USDC payments on testnet.',
+    images: [{ url: '/brand/og.jpg', width: 1200, height: 630, alt: 'Sencheq — Payroll and cross-border business payments' }],
     type: 'website',
     siteName: 'sencheq',
     url: '/',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sencheq — Cross-border payroll for businesses',
-    description: 'Explore private team payouts, agent-triggered invoice payments and treasury in one testnet workspace.',
+    title: 'Sencheq — Payroll and cross-border business payments',
+    description: 'Run payroll, pay contractors and suppliers, manage approvals and track cross-border USDC payments on testnet.',
     images: ['/brand/og.jpg'],
   },
 };

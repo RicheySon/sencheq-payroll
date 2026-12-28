@@ -126,3 +126,6 @@
  .business-site .announce-close { right: 4px; }
  .business-site h2 { font-size: 40px; }
 }
+
+/* Keep the more descriptive, two-line headline intact on narrow screens. */
+.business-site .hero-editorial h1 { font-size: clamp(37px, 11.8vw, 160px); }

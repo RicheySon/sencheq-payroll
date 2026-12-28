@@ -6,9 +6,9 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from '@/components/ui';
 
 const LINKS = [
-  { href: '#platform', label: 'Platform' },
+  { href: '#platform', label: 'What you can do' },
   { href: '#how-it-works', label: 'How it works' },
-  { href: '#corridors', label: 'Destinations' },
+  { href: '#corridors', label: 'Payout networks' },
   { href: '#security', label: 'Payment controls' },
 ];
 
@@ -59,9 +59,9 @@ export function LandingNav() {
           <div className="announce-inner">
 
             <p className="announce-text">
-              The payroll workspace is open on testnet.
+              Explore Sencheq with test money.{' '}
               <a href="/app/payroll" className="announce-link">
-                Try a pay run
+                Try payroll
               </a>
             </p>
             <button type="button" className="announce-close" onClick={dismiss} aria-label="Dismiss announcement">
@@ -90,7 +90,7 @@ export function LandingNav() {
               Sign in
             </Link>
             <Link href="/app/payroll" className="btn-primary btn-sm nav-cta">
-              Get started <ArrowUpRight size={15} aria-hidden />
+              Try payroll <ArrowUpRight size={15} aria-hidden />
             </Link>
             <button
               type="button"
@@ -119,7 +119,7 @@ export function LandingNav() {
                 Sign in
               </Link>
               <Link href="/app/payroll" className="btn-primary w-full" onClick={() => setOpen(false)}>
-                Get started <ArrowUpRight size={16} aria-hidden />
+                Try payroll <ArrowUpRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
