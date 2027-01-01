@@ -91,6 +91,12 @@ export function mapPolicy(row: Record<string, unknown>): OrganizationPolicy & { 
   };
 }
 
+/** The internal policy uses bigint; API responses send the exact amount as a string. */
+function serializePolicy(policy: (OrganizationPolicy & { updatedAt: string }) | null) {
+  if (!policy) return null;
+  return { ...policy, approvalThresholdStroops: policy.approvalThresholdStroops.toString() };
+}
+
 export function registerOrganizationRoutes({ app, pool, authService, appUrl }: OrganizationDeps) {
   const requireUser = (request: FastifyRequest, reply: FastifyReply): string | null => {
     const header = request.headers.authorization;
@@ -257,7 +263,7 @@ export function registerOrganizationRoutes({ app, pool, authService, appUrl }: O
       },
       role: auth.role,
       permissions: permissionsFor(auth.role),
-      policy: await currentPolicy(request.params.id),
+      policy: serializePolicy(await currentPolicy(request.params.id)),
       members: membersRes.rows.map((row) => ({
         userId: row.user_id,
         email: row.email,
@@ -500,15 +506,7 @@ export function registerOrganizationRoutes({ app, pool, authService, appUrl }: O
     if (!auth) return;
     const policy = await currentPolicy(request.params.id);
     if (!policy) return reply.notFound('Organization not found.');
-    return {
-      policy: {
-        approvalThresholdStroops: policy.approvalThresholdStroops.toString(),
-        approversRequired: policy.approversRequired,
-        selfApprovalAllowed: policy.selfApprovalAllowed,
-        claimExpiryDays: policy.claimExpiryDays,
-        updatedAt: policy.updatedAt,
-      },
-    };
+    return { policy: serializePolicy(policy) };
   });
 
   app.patch<{ Params: { id: string } }>('/organizations/:id/policies', async (request, reply) => {
@@ -554,7 +552,7 @@ export function registerOrganizationRoutes({ app, pool, authService, appUrl }: O
         claimExpiryDays: next.claimExpiryDays,
       },
     });
-    return { policy: mapPolicy(updated.rows[0]) };
+    return { policy: serializePolicy(mapPolicy(updated.rows[0])) };
   });
 
   // ---- Audit trail ------------------------------------------------------------------------
